@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Krikbuzz Live</title>
+  <link rel="stylesheet" href="/app.css">
+  <link rel="stylesheet" href="/dashboard.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">KL</span><span>KRIKBUZZ LIVE</span></div>
+    <div class="top-actions">
+      <span class="live-pill" id="connection">LIVE</span>
+      <div class="admin-controls" id="adminControls">
+        <button class="icon-button" id="simulateButton" title="Advance match">Next ball</button>
+        <button class="icon-button" id="pauseButton" title="Pause automatic match">Pause</button>
+        <button class="icon-button" id="resumeButton" title="Resume automatic match">Resume</button>
+      </div>
+      <button class="ghost-button" id="logoutButton"><span class="secondary-label" id="signedInAs">Account</span></button>
+    </div>
+  </header>
+
+  <nav class="match-nav" aria-label="Match sections">
+    <div class="match-nav-inner">
+      <a class="active" href="#match-centre">Live</a>
+      <a href="#score-section">Scorecard</a>
+      <a href="#prediction-section">Predictions</a>
+      <a href="#chat-section">Chat</a>
+      <a href="#ask-section">Ask the match</a>
+    </div>
+  </nav>
+
+  <section class="scoreband">
+    <div class="score-inner">
+      <div class="team">
+        <div class="team-name">Nagpur Tigers</div>
+        <div class="team-state" id="teamAState">Batting first</div>
+      </div>
+      <div class="score-main">
+        <strong id="matchScore">--/--</strong>
+        <span id="matchMeta">Waiting for match data</span>
+      </div>
+      <div class="team right">
+        <div class="team-name">Coastal Kings</div>
+        <div class="team-state" id="teamBState">Bowling</div>
+      </div>
+    </div>
+  </section>
+
+  <main class="shell">
+    <div class="column">
+      <section class="panel" id="match-centre">
+        <div class="panel-header">
+          <h2>Match centre</h2>
+          <div class="tabs"><button class="tab active" data-view="live">Live</button><button class="tab" data-view="scorecard">Scorecard</button></div>
+        </div>
+        <div class="panel-body" id="liveView">
+          <div class="status-grid">
+            <div class="stat"><span>Top batter</span><strong id="topBatter">--</strong><span id="topRuns">0 runs</span></div>
+            <div class="stat"><span>Top bowler</span><strong id="topBowler">--</strong><span id="topWickets">0 wickets</span></div>
+            <div class="stat"><span>Run rate</span><strong id="runRate">--</strong><span>Current innings</span></div>
+            <div class="stat"><span>Open over</span><strong id="openOver">1 • 1</strong><span>Prediction window</span></div>
+          </div>
+        </div>
+        <div class="panel-body scorecard-view" id="scorecardView" hidden></div>
+      </section>
+
+      <section class="panel" id="score-section">
+        <div class="panel-header"><h2>Current over</h2><span id="overNumber" class="team-state">Latest deliveries</span></div>
+        <div class="panel-body">
+          <div class="over-strip" id="overStrip"></div>
+          <div class="chart" id="runChart"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header"><h2>Ball by ball</h2></div>
+        <div class="feed" id="feed"><div class="feed-item feed-empty"><div class="ball-no">LIVE</div><div class="feed-copy">Waiting for the first ball...</div></div></div>
+      </section>
+
+      <section class="panel" id="ask-section">
+        <div class="panel-header"><h2>Ask the match</h2></div>
+        <div class="panel-body">
+          <form class="form-row" id="askForm">
+            <input name="question" maxlength="200" aria-label="Question" placeholder="Who is the top scorer?" required>
+            <button class="primary">Ask</button>
+          </form>
+          <p class="ask-answer" id="askAnswer">Ask about the score, run rate or player runs.</p>
+        </div>
+      </section>
+    </div>
+
+    <aside class="column right-column">
+      <section class="panel prediction-card" id="prediction-section">
+        <div class="panel-header"><h2>Predict the next over</h2><span class="countdown" id="countdown">Waiting</span></div>
+        <div class="panel-body">
+          <div class="bucket-grid">
+            <button class="bucket" data-bucket="0-5"><strong>0-5</strong><span>Runs</span></button>
+            <button class="bucket" data-bucket="6-10"><strong>6-10</strong><span>Runs</span></button>
+            <button class="bucket" data-bucket="11+"><strong>11+</strong><span>Runs</span></button>
+          </div>
+          <p class="prediction-note">Predictions lock when the next over begins.</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header"><h2>My predictions</h2></div>
+        <div class="panel-body history-list" id="predictionHistory"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header"><h2>Leaderboard</h2></div>
+        <div class="panel-body" id="leaderboard"></div>
+      </section>
+
+      <section class="panel" id="chat-section">
+        <div class="panel-header"><h2>Fan chat</h2></div>
+        <div class="panel-body">
+          <div class="chat-list" id="chatList"></div>
+          <form class="form-row" id="chatForm">
+            <input name="text" maxlength="300" aria-label="Chat message" placeholder="Message the crowd" required>
+            <button class="primary">Send</button>
+          </form>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

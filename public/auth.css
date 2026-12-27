@@ -1,0 +1,45 @@
+.auth-page { min-height: 100vh; background: #edf3ee; }
+.auth-layout { min-height: 100vh; display: grid; grid-template-columns: minmax(420px, 1.12fr) minmax(380px, 0.88fr); }
+.auth-visual { min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding: 28px 44px 44px; background: linear-gradient(145deg, #071d14 0%, #0b4b31 68%, #087443 100%); color: #fff; }
+.auth-brand { display: flex; align-items: center; gap: 10px; letter-spacing: .02em; }
+.match-poster { min-height: 410px; border: 1px solid rgba(255,255,255,.18); border-radius: 8px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(0,0,0,.16)); }
+.poster-status { color: #dceadf; font-size: 13px; }
+.poster-status span { display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; background: #f65a57; box-shadow: 0 0 0 5px rgba(246,90,87,.12); }
+.poster-teams { display: grid; grid-template-columns: 1fr 1.2fr 1fr; align-items: center; text-align: center; }
+.poster-teams > div { display: grid; gap: 7px; }
+.poster-teams > div > strong { font-family: Georgia, serif; font-size: 56px; }
+.poster-teams small { color: #b9cbbf; text-transform: uppercase; }
+.poster-teams span { font-size: 14px; }
+.poster-score strong { color: var(--lime); font-family: "Trebuchet MS", sans-serif; font-size: 22px !important; }
+.poster-stats { display: grid; grid-template-columns: repeat(3,1fr); border-top: 1px solid rgba(255,255,255,.16); }
+.poster-stats div { display: grid; gap: 5px; padding: 18px 12px 0; border-right: 1px solid rgba(255,255,255,.12); }
+.poster-stats div:last-child { border-right: 0; }
+.poster-stats span { color: #b9cbbf; font-size: 12px; }
+.auth-shell { display: grid; place-items: center; padding: 32px; background: #f7faf7; }
+.auth-card { width: min(420px, 100%); }
+.auth-tabs { display: grid; grid-template-columns: 1fr 1fr; background: #edf2ed; border-radius: 7px; padding: 4px; margin-bottom: 34px; }
+.auth-tab { height: 42px; border: 0; background: transparent; color: var(--muted); border-radius: 5px; font-weight: 800; }
+.auth-tab.active { background: #fff; color: var(--green); box-shadow: 0 2px 10px rgba(30,65,45,.08); }
+.auth-heading p { margin: 0 0 8px; color: var(--green); font-size: 13px; font-weight: 800; }
+.auth-heading h1 { margin: 0 0 28px; font-family: Georgia, serif; font-size: 38px; line-height: 1.05; }
+.field, .name-field { display: grid; gap: 8px; margin-bottom: 16px; }
+.field label, .name-field label { font-size: 13px; font-weight: 800; }
+.field input, .name-field input { width: 100%; height: 48px; border: 1px solid #d6dfd7; border-radius: 6px; background: #fff; padding: 0 13px; outline: 0; }
+.field input:focus, .name-field input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(8,116,67,.09); }
+.password-field { position: relative; }
+.password-field input { padding-right: 68px; }
+.password-field button { position: absolute; right: 8px; top: 8px; height: 32px; border: 0; background: transparent; color: var(--muted); font-weight: 800; }
+.auth-error { min-height: 18px; margin: -2px 0 8px; color: #bd3535; font-size: 13px; }
+.auth-submit { width: 100%; height: 50px; border: 0; border-radius: 6px; background: var(--green); color: #fff; font-weight: 900; }
+.auth-submit:disabled { opacity: .65; cursor: wait; }
+.auth-switch { margin: 18px 0 0; text-align: center; color: var(--muted); font-size: 13px; }
+.auth-switch button { border: 0; background: transparent; color: var(--green); font-weight: 900; }
+
+@media (max-width: 860px) {
+  .auth-layout { grid-template-columns: 1fr; }
+  .auth-visual { min-height: 230px; padding: 20px; }
+  .match-poster { min-height: 150px; margin-top: 20px; padding: 16px; }
+  .poster-teams > div > strong { font-size: 36px; }
+  .poster-teams span, .poster-stats { display: none; }
+  .auth-shell { min-height: calc(100vh - 230px); align-items: start; padding: 28px 18px; }
+}
